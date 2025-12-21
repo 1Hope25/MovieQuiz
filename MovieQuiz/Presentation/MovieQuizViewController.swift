@@ -2,7 +2,8 @@ import UIKit
 
 final class MovieQuizViewController: UIViewController {
     
-    @IBOutlet private  weak var imageView: UIImageView!
+    @IBOutlet private weak var imageView: UIImageView!
+  
     @IBOutlet private weak var textLabel: UILabel!
     @IBOutlet private weak var counterLabel: UILabel!
     
@@ -70,6 +71,11 @@ final class MovieQuizViewController: UIViewController {
       let text: String
       let buttonText: String
     }
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        imageView.layer.cornerRadius = 20 // или любой другой радиус
+        imageView.layer.masksToBounds = true
+    }
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -84,7 +90,6 @@ final class MovieQuizViewController: UIViewController {
     
     private func show(quiz step: QuizStepViewModel) {
       imageView.image = step.image
-      textLabel.text = step.question
       counterLabel.text = step.questionNumber
     }
     private func show(quiz result: QuizResultsViewModel){
@@ -123,6 +128,10 @@ final class MovieQuizViewController: UIViewController {
     }
     
     private func showNextQuestionOrResult(){
+        self.imageView.layer.borderWidth = 0
+        self.imageView.layer.borderColor = UIColor.clear.cgColor
+        self.imageView.layer.cornerRadius = 0
+        
         if currentQuestionIndex == questions.count - 1{
             let text = "Ваш результат:\(correctAnswer)/10"
             let viewModel = QuizResultsViewModel(title: "Этот раунд окончен!", text: text, buttonText: "Сыграть ещё раз")
@@ -147,7 +156,7 @@ final class MovieQuizViewController: UIViewController {
  
  Картинка: The Godfather
  Настоящий рейтинг: 9,2
- Вопрос: Рейтинг этого фильма больше чем 6?
+ Вопрос:Рейтинг этого фильма больше чем 6?
  Ответ: ДА
  
  
